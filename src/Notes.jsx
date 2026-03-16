@@ -5,7 +5,7 @@ import { TbHandFingerRight } from "react-icons/tb";
 const Notes = () => {
   const [input, setInput] = useState("");
   const [Notes, setNotes] = useState([]);
-  const [Color, setColor] = useState("#0ef006");
+  const [Color, setColor] = useState("#0648f0");
   function AddNote() {
     const obj = { id: Date.now(), inp: input, Bgcolor: Color };
     setNotes([...Notes, obj]);
@@ -23,19 +23,28 @@ const Notes = () => {
   return (
     <>
       <div className="wrapper">
-        <h1>You Can Store your Notes Here... <span><TbHandFingerRight style={{color:"#6706f0"}}/></span></h1>
+        <h1>
+          You Can Store your Notes Here...{" "}
+          <span>
+            <TbHandFingerRight style={{ color: "#6706f0" }} />
+          </span>
+        </h1>
         <textarea
           name=""
           onChange={(e) => setInput(e.target.value)}
           value={input}
           placeholder="Enter Your Note Here..."
         ></textarea>
-        <label htmlFor="">Select Color from Below <span><TbHandFingerDown />:</span> </label>
+        <label htmlFor="">
+          Select Color from Below{" "}
+          <span>
+            <TbHandFingerDown />:
+          </span>{" "}
+        </label>
         <input
           type="color"
           onChange={(e) => setColor(e.target.value)}
           value={Color}
-          
         />
         <button onClick={AddNote}>Add Note</button>
       </div>
@@ -46,8 +55,8 @@ const Notes = () => {
               key={obj.id}
               style={{
                 backgroundColor: obj.Bgcolor,
-                width: "100px",
-                height: "100px",
+                width: "200px",
+                height: "200px",
               }}
             >
               {obj.inp}{" "}
